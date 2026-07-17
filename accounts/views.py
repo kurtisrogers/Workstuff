@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.views import (
     LoginView,
     LogoutView,
@@ -6,12 +7,15 @@ from django.contrib.auth.views import (
     PasswordResetDoneView,
     PasswordResetView,
 )
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
-from django.views.generic import ListView
+from django.views import View
+from django.views.generic import ListView, TemplateView
 
 from accounts.forms import LoginForm
 from accounts.mixins import HRStaffRequiredMixin
 from accounts.models import User
+from accounts.services import send_verification_email, verify_email_token
 from tenancy.mixins import TenantRequiredMixin, TenantUserRequiredMixin
 from tenancy.scoping import get_scope
 
@@ -59,3 +63,37 @@ class TenantPasswordResetConfirmView(PasswordResetConfirmView):
 
 class TenantPasswordResetCompleteView(PasswordResetCompleteView):
     template_name = "accounts/password_reset_complete.html"
+
+
+class VerificationPendingView(TenantUserRequiredMixin, TemplateView):
+    template_name = "accounts/verification_pending.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and request.user.email_verified:
+            return redirect("reports:dashboard")
+        return super().dispatch(request, *args, **kwargs)
+
+
+class VerifyEmailView(TenantRequiredMixin, View):
+    def get(self, request, token):
+        user = verify_email_token(token)
+        if user is None:
+            messages.error(request, "This verification link is invalid or has expired.")
+            return redirect("accounts:login")
+
+        if user.company_id != request.tenant.id:
+            messages.error(request, "This verification link is not valid for this organization.")
+            return redirect("accounts:login")
+
+        messages.success(request, "Your email has been verified. You can now sign in.")
+        return redirect("accounts:login")
+
+
+class ResendVerificationView(TenantUserRequiredMixin, View):
+    def post(self, request):
+        if request.user.email_verified:
+            return redirect("reports:dashboard")
+
+        send_verification_email(request.user)
+        messages.success(request, "A new verification email has been sent.")
+        return redirect("accounts:verification_pending")
