@@ -16,6 +16,7 @@ def create_user(
     first_name: str = "Test",
     last_name: str = "User",
     company: Company | None = None,
+    email_verified: bool = True,
 ) -> User:
     return User.objects.create_user(
         username=username,
@@ -24,6 +25,7 @@ def create_user(
         first_name=first_name,
         last_name=last_name,
         company=company,
+        email_verified=email_verified,
     )
 
 

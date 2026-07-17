@@ -24,4 +24,7 @@ urlpatterns = [
         views.TenantPasswordResetCompleteView.as_view(),
         name="password_reset_complete",
     ),
+    path("verify/pending/", views.VerificationPendingView.as_view(), name="verification_pending"),
+    path("verify/resend/", views.ResendVerificationView.as_view(), name="resend_verification"),
+    path("verify/<str:token>/", views.VerifyEmailView.as_view(), name="verify_email"),
 ]

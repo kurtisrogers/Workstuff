@@ -22,6 +22,7 @@ Inspired by industry-leading platforms:
 - **Subscription plans** — Starter, Pro, Enterprise with module entitlements and employee seat limits
 - **Stripe billing** — checkout, customer portal, webhook lifecycle (dev mode works without Stripe keys)
 - **Marketing site** — landing page, pricing, terms, privacy policy
+- **Email verification** — new signups and HR-created users must verify email before app access
 - **Tenant isolation** — all HR data scoped by company
 
 ## Subscription Plans
@@ -90,6 +91,15 @@ Uses PostgreSQL, Gunicorn, and production Django settings. Set `DJANGO_SECRET_KE
 ## AWS Deployment (SST)
 
 For staging and production on AWS (ECS Fargate, RDS, ALB, auto-scaling), see [docs/sst-deployment.md](docs/sst-deployment.md).
+
+## Documentation
+
+Full documentation is published on GitHub Pages via MkDocs:
+
+- **Site:** https://kurtisrogers.github.io/NexusHR/
+- **Local preview:** `pip install -r requirements-docs.txt && mkdocs serve`
+
+Docs cover getting started, architecture, user roles, and AWS deployment.
 
 ## Development
 

@@ -78,6 +78,7 @@ class Command(BaseCommand):
                 last_name="Admin",
                 role=UserRole.SUPER_ADMIN,
                 company=company,
+                email_verified=True,
             ),
             "hr.admin": self._user(
                 "hr.admin",
@@ -407,4 +408,5 @@ class Command(BaseCommand):
             last_name=last,
             role=role,
             company=company,
+            email_verified=True,
         )

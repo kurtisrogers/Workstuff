@@ -1,10 +1,12 @@
 from django.contrib import messages
+from django.contrib.auth import login
 from django.db import transaction
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.views.generic import FormView, TemplateView
 
 from accounts.models import User, UserRole
+from accounts.services import send_verification_email
 from billing.models import SubscriptionStatus
 from billing.stripe_service import (
     create_checkout_session,
@@ -81,7 +83,7 @@ class SignupView(PublicSiteMixin, FormView):
             email=data["admin_email"],
             is_active=True,
         )
-        User.objects.create_user(
+        user = User.objects.create_user(
             username=data["admin_username"],
             email=data["admin_email"],
             password=data["admin_password"],
@@ -89,7 +91,9 @@ class SignupView(PublicSiteMixin, FormView):
             last_name=data["admin_last_name"],
             role=UserRole.SUPER_ADMIN,
             company=company,
+            email_verified=False,
         )
+        send_verification_email(user)
         plan = data["plan"]
         subscription = create_trial_subscription(company, plan)
 
@@ -107,17 +111,26 @@ class SignupView(PublicSiteMixin, FormView):
             )
             messages.success(
                 self.request,
-                f"Workspace created! Complete payment to activate {plan.name}.",
+                f"Workspace created! Complete payment to activate {plan.name}. "
+                f"We also sent a verification email to {user.email}.",
             )
             return redirect(checkout_url)
 
         subscription.status = SubscriptionStatus.ACTIVE
         subscription.save(update_fields=["status", "updated_at"])
+        login(
+            self.request,
+            user,
+            backend="django.contrib.auth.backends.ModelBackend",
+        )
         messages.success(
             self.request,
-            f"Your workspace is ready at {company.subdomain}.",
+            f"Your workspace is ready at {company.subdomain}. "
+            f"Check {user.email} to verify your account.",
         )
-        return redirect(tenant_absolute_url(company.subdomain, reverse("accounts:login")))
+        return redirect(
+            tenant_absolute_url(company.subdomain, reverse("accounts:verification_pending"))
+        )
 
 
 class SignupSuccessView(PublicSiteMixin, TemplateView):

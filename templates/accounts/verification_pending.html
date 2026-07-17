@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block auth_content %}
+<div class="login-page">
+  <div class="login-card">
+    <h1>Verify your email</h1>
+    <p class="subtitle">We sent a verification link to <strong>{{ user.email }}</strong>. Open it to activate your account.</p>
+    <form method="post" action="{% url 'accounts:resend_verification' %}">
+      {% csrf_token %}
+      <button type="submit" class="outline">Resend verification email</button>
+    </form>
+    <p><small><a href="{% url 'accounts:logout' %}">Sign out</a></small></p>
+  </div>
+</div>
+{% endblock %}

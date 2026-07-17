@@ -68,6 +68,7 @@ class EmployeeCreateView(HRStaffRequiredMixin, TenantUserRequiredMixin, CreateVi
 
     def form_valid(self, form):
         from accounts.models import User
+        from accounts.services import send_verification_email
 
         data = form.cleaned_data
         user = User.objects.create_user(
@@ -78,10 +79,15 @@ class EmployeeCreateView(HRStaffRequiredMixin, TenantUserRequiredMixin, CreateVi
             role=data.pop("role"),
             company=self.request.tenant,
             password="changeme123",
+            email_verified=False,
         )
+        send_verification_email(user)
         form.instance.user = user
         form.instance.company = self.request.tenant
-        messages.success(self.request, f"Employee {user.display_name} created.")
+        messages.success(
+            self.request,
+            f"Employee {user.display_name} created. A verification email was sent to {user.email}.",
+        )
         return super().form_valid(form)
 
     def get_success_url(self):
