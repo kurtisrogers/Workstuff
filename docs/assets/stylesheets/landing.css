@@ -1,0 +1,198 @@
+/*
+ * NexusHR landing page styling.
+ * Mobile-first: base rules target small screens, media queries scale up.
+ * Colours derive from Material's theme variables so light/dark modes both work.
+ */
+
+/* ------------------------------------------------------------------ Hero -- */
+
+.nx-hero {
+  width: 100%;
+  color: var(--md-primary-bg-color, #fff);
+  background:
+    radial-gradient(
+      1200px 480px at 50% -10%,
+      color-mix(in srgb, var(--md-primary-fg-color) 78%, #000 0%),
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      var(--md-primary-fg-color) 0%,
+      color-mix(in srgb, var(--md-primary-fg-color) 70%, #000 30%) 100%
+    );
+}
+
+.nx-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1rem 3.25rem;
+}
+
+.nx-hero__logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1.1rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.nx-hero__title {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: 2.4rem;
+  color: inherit;
+}
+
+.nx-hero__tagline {
+  margin: 0.9rem 0 0;
+  max-width: 44rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+.nx-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 20rem;
+  margin-top: 1.75rem;
+}
+
+.nx-hero__meta {
+  margin: 1.75rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+/* --------------------------------------------------------------- Buttons -- */
+
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.4rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.nx-btn:hover,
+.nx-btn:focus-visible {
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.nx-btn--primary {
+  background-color: var(--md-primary-bg-color, #fff);
+  color: var(--md-primary-fg-color);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.nx-btn--primary:hover,
+.nx-btn--primary:focus-visible {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+.nx-btn:not(.nx-btn--primary) {
+  color: var(--md-primary-bg-color, #fff);
+  border-color: color-mix(in srgb, var(--md-primary-bg-color, #fff) 55%, transparent);
+}
+
+.nx-btn:not(.nx-btn--primary):hover,
+.nx-btn:not(.nx-btn--primary):focus-visible {
+  background-color: color-mix(in srgb, var(--md-primary-bg-color, #fff) 16%, transparent);
+  border-color: var(--md-primary-bg-color, #fff);
+}
+
+/* --------------------------------------------- Content below the hero ---- */
+
+/* Give the markdown content that follows the hero comfortable breathing room
+   and hide the redundant page H1 (the hero already shows the product name). */
+.md-content .md-typeset > h1:first-child {
+  display: none;
+}
+
+/* Feature cards: full width on mobile, tidy grid on larger screens. */
+.md-typeset .grid.cards {
+  gap: 1rem;
+}
+
+.md-typeset .grid.cards > ul > li {
+  border-radius: 0.75rem;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* --------------------------------------------------------- Breakpoints --- */
+
+@media screen and (min-width: 30rem) {
+  .nx-hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+  }
+
+  .nx-hero__actions .nx-btn {
+    flex: 0 0 auto;
+  }
+}
+
+@media screen and (min-width: 45rem) {
+  .nx-hero__inner {
+    padding: 4.5rem 1.5rem 4.75rem;
+  }
+
+  .nx-hero__logo {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .nx-hero__title {
+    font-size: 3.4rem;
+  }
+
+  .nx-hero__tagline {
+    font-size: 1.15rem;
+  }
+}
+
+@media screen and (min-width: 60rem) {
+  .nx-hero__title {
+    font-size: 4rem;
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .nx-btn,
+  .md-typeset .grid.cards > ul > li {
+    transition: none;
+  }
+
+  .nx-btn:hover,
+  .nx-btn:focus-visible,
+  .md-typeset .grid.cards > ul > li:hover {
+    transform: none;
+  }
+}

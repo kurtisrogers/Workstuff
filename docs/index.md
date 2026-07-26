@@ -1,4 +1,5 @@
 ---
+template: home.html
 hide:
   - navigation
   - toc
@@ -6,9 +7,9 @@ hide:
 
 # NexusHR
 
-**Modern HR management for multi-tenant teams**
-
 NexusHR is an open-source HR SaaS framework built with Django 5. Each customer gets an isolated subdomain workspace with leave management, attendance, recruitment, performance reviews, payroll, expenses, and more.
+
+## Explore the docs
 
 <div class="grid cards" markdown>
 
