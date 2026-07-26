@@ -1,0 +1,48 @@
+{% extends "main.html" %}
+
+{#
+  Landing page for the NexusHR documentation site.
+
+  The hero is injected via the `tabs` block so it renders full-width directly
+  below the header. The regular `content` block is left intact, so the rest of
+  the landing page (feature cards, quick start, tech stack) is authored in
+  `docs/index.md` as normal Markdown and rendered underneath the hero.
+#}
+
+{% block tabs %}
+  {{ super() }}
+  <section class="nx-hero" aria-label="NexusHR">
+    <div class="nx-hero__inner md-grid">
+      <img
+        class="nx-hero__logo"
+        src="{{ 'assets/logo.svg' | url }}"
+        alt="NexusHR logo"
+        width="88"
+        height="88"
+      />
+      <h1 class="nx-hero__title">NexusHR</h1>
+      <p class="nx-hero__tagline">
+        The open-source, multi-tenant HR platform for modern teams — leave,
+        attendance, recruitment, performance, and payroll on one Django&nbsp;5 stack.
+      </p>
+      <div class="nx-hero__actions">
+        <a href="{{ 'getting-started/' | url }}" class="nx-btn nx-btn--primary">
+          Get started
+        </a>
+        <a href="{{ 'architecture/' | url }}" class="nx-btn">
+          Read the docs
+        </a>
+        <a
+          href="https://github.com/kurtisrogers/NexusHR"
+          class="nx-btn nx-btn--ghost"
+          rel="noopener"
+        >
+          View on GitHub
+        </a>
+      </div>
+      <p class="nx-hero__meta">
+        Django&nbsp;5 · HTMX · PostgreSQL · Stripe · Deploys to AWS with SST
+      </p>
+    </div>
+  </section>
+{% endblock %}
